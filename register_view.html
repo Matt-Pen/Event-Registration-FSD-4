@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Source+Sans+3:wght@400;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="CSS\register.css">
+</head>
+
+<body>
+    <nav>
+        <div class="nav-brand">EventHub</div>
+        <div class="nav-right">
+            <a href="index.html">Logout</a>
+            <a href="#">
+                <div class="avatar">ME</div>
+            </a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="page-grid">
+
+            <!-- Registration Form -->
+
+            <div class="form-container" id="reg-form-container">
+                <h3>Event Registration</h3>
+
+                <!-- ── PERSONAL DETAILS ── -->
+                <div class="section-sep">Personal Details</div>
+
+                <div class="fields-row">
+                    <div class="input-group" id="ig-designation">
+                        <label for="f-designation">Designation</label>
+                        <select id="f-designation">
+                            <option value="">Select designation</option>
+                            <option>Mr</option>
+                            <option>Miss</option>
+                            <option>Mrs</option>
+                            <option>Dr</option>
+                        </select>
+                        <span class="error-msg">Please select a designation.</span>
+                    </div>
+
+                    <div class="input-group" id="ig-dob">
+                        <label for="f-dob">Date of Birth</label>
+                        <input type="date" id="f-dob" />
+                        <span class="error-msg">Date of birth is required.</span>
+                    </div>
+                </div>
+
+                <div class="fields-row">
+                    <div class="input-group" id="ig-firstname">
+                        <label for="f-firstname">First Name</label>
+                        <input type="text" id="f-firstname" placeholder="John" />
+                        <span class="error-msg">First name is required.</span>
+                    </div>
+                    <div class="input-group" id="ig-lastname">
+                        <label for="f-lastname">Last Name</label>
+                        <input type="text" id="f-lastname" placeholder="Doe" />
+                        <span class="error-msg">Last name is required.</span>
+                    </div>
+                </div>
+
+                <div class="fields-row">
+                    <div class="input-group" id="ig-roll">
+                        <label for="f-roll">Roll No.</label>
+                        <input type="text" id="f-roll" placeholder="e.g. 22CS045" />
+                        <span class="error-msg">Roll number is required.</span>
+                    </div>
+                    <div class="input-group" id="ig-dept">
+                        <label for="f-dept">Department</label>
+                        <select id="f-dept">
+                            <option value="">Select department</option>
+                            <option>Computer Science</option>
+                            <option>Electronics</option>
+                            <option>Mechanical</option>
+                            <option>Civil</option>
+                            <option>Electrical</option>
+                            <option>Other</option>
+                        </select>
+                        <span class="error-msg">Please select a department.</span>
+                    </div>
+                </div>
+
+                <div class="fields-row">
+                    <div class="input-group" id="ig-phone">
+                        <label for="f-phone">Phone No.</label>
+                        <input type="tel" id="f-phone" placeholder="+91 XXXXX XXXXX" maxlength="10" />
+                        <span class="error-msg">Enter a valid 10-digit phone number.</span>
+                    </div>
+                    <div class="input-group" id="ig-email">
+                        <label for="f-email">Email</label>
+                        <input type="email" id="f-email" placeholder="john@college.edu" />
+                        <span class="error-msg">Enter a valid email address.</span>
+                    </div>
+                </div>
+
+                <!-- ── EVENT PREFERENCES ── -->
+                <div class="section-sep">Event Preferences</div>
+
+                <div class="fields-row">
+                    <div class="input-group" id="ig-eventname">
+                        <label for="f-eventname">Event Name</label>
+                        <input type="text" id="f-eventname" placeholder="CodeBreaker" />
+                        <span class="error-msg">Event name is required.</span>
+                    </div>
+                </div>
+
+                <div class="input-group" id="ig-slot">
+                    <label for="f-slot">Preferred Time Slot</label>
+                    <select id="f-slot">
+                        <option value="">Select a slot</option>
+                        <option>Morning Session — 10:00 AM to 12:00 PM</option>
+                        <option>Afternoon Session — 1:00 PM to 3:00 PM</option>
+                        <option>Full Day — 10:00 AM to 4:00 PM</option>
+                    </select>
+                    <span class="error-msg">Please select a time slot.</span>
+                </div>
+
+                <div class="input-group" id="ig-role">
+                    <label for="f-role">Participation Role</label>
+                    <select id="f-role">
+                        <option value="">Select role</option>
+                        <option>Participant</option>
+                        <option>Viewer</option>
+                        <option>Volunteer</option>
+                    </select>
+                    <span class="error-msg">Please select a participation role.</span>
+                </div>
+
+
+                <button class="submit-btn" id="reg-submit">Register for Event</button>
+            </div>
+
+        </div>
+
+        <div id="reg-card-section">
+            
+
+        </div>
+
+    </main>
+
+    <script src="register_view.js"></script>
+</body>
+
+</html>
