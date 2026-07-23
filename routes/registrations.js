@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { registrations } = require('../data/registrations');
+const { registrations } = require('../data/registrationModel');
 
 let nextId = 1;
 
