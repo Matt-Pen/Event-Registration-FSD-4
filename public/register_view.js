@@ -1,5 +1,3 @@
-let registrations = [];
-
 //helpers
 const $ = (id) => document.getElementById(id);
 
@@ -69,15 +67,12 @@ const validate = () => {
 // Insert Record
 $('reg-submit').addEventListener('click', async () => {
     if (!validate()) {
-        // scroll to first error
         const firstError = document.querySelector('.input-group.error');
         if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
     }
 
     const record = {
-        id: Date.now(),
-        registeredAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
         designation: $('f-designation').value,
         dob: $('f-dob').value,
         first: $('f-firstname').value,
@@ -89,34 +84,40 @@ $('reg-submit').addEventListener('click', async () => {
         eventname: $('f-eventname').value,
         slot: $('f-slot').value,
         role: $('f-role').value
-    }
+    };
 
-    registrations.push(record);
-    showCard(registrations);
+    await fetch('/api/registrations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(record)
+    });
 
-    fields.forEach((record) => {
-        const field = $(record[0]);
-        if (field) {
-            field.value = "";
-        }
+    await loadAndShowCards();
 
-        const inputGroup = $(record[1]);
-        if (inputGroup) {
-            inputGroup.classList.remove('error');
-        }
+    fields.forEach(([inputId, groupId]) => {
+        const field = $(inputId);
+        if (field) field.value = "";
+        const inputGroup = $(groupId);
+        if (inputGroup) inputGroup.classList.remove('error');
     });
 });
 
-//Build & show registration card 
-const showCard = () => {
+// Fetch all registrations from the server and render them
+const loadAndShowCards = async () => {
+    const res = await fetch('/api/registrations');
+    const registrations = await res.json();
+    showCard(registrations);
+};
+
+// Build & show registration cards
+const showCard = (registrations) => {
     const section = $('reg-card-section');
     section.innerHTML = "";
-
 
     registrations.forEach((record) => {
         const card = document.createElement("div");
         card.className = "reg-card";
-        card.style = "margin-top:12px;"
+        card.style = "margin-top:12px;";
         card.innerHTML = `
                 <div class="reg-card-header">
                     <div>
@@ -163,22 +164,22 @@ const showCard = () => {
                     </div>
                 </div>
                 <div class="CRUD-btn" style="display: flex; gap: 10px; margin-top:6px">
-                <button class="delete-btn submit-btn" onclick="deleteRecord(${record.id})">Delete registration</button>
-                <button class="edit-btn submit-btn" onclick="editRecord(${record.id})">Edit registration</button>
+                <button class="delete-btn submit-btn" onclick="deleteRecord('${record._id}')">Delete registration</button>
+                <button class="edit-btn submit-btn" onclick="editRecord('${record._id}')">Edit registration</button>
                 </div>
                `;
 
         section.appendChild(card);
     });
 
-
-
     section.style.display = 'block';
     section.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 
-const editRecord = (id) => {
-    const editrecord = registrations.find(record => record.id === id);
+const editRecord = async (id) => {
+    const res = await fetch('/api/registrations');
+    const registrations = await res.json();
+    const editrecord = registrations.find(record => record._id === id);
 
     if (editrecord) {
         $('f-designation').value = editrecord.designation;
@@ -194,11 +195,11 @@ const editRecord = (id) => {
         $('f-role').value = editrecord.role;
     }
 
-    registrations=registrations.filter(record => record.id !== id);
+    await deleteRecord(id, false);
 };
 
-
-const deleteRecord = (id) => {
-    registrations=registrations.filter(record => record.id !== id);
-    showCard();
+const deleteRecord = async (id, refresh = true) => {
+    await fetch(`/api/registrations/${id}`, { method: 'DELETE' });
+    if (refresh) await loadAndShowCards();
 };
+loadAndShowCards();
